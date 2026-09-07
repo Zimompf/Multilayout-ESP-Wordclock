@@ -113,9 +113,20 @@ enum class WhiteType : uint8_t {
     ColdWhite = 2,
 };
 
+// Which person a birthday belongs to. Used to blink the matching name (see
+// ClockType::hasSpecialWordsBeniMiri()) and to pick the right name for the
+// "Happy Birthday" scrolling text on clock types without built-in
+// "Happy Birthday" letters.
+enum class BirthdayPerson : uint8_t {
+    None = 0,
+    Beni = 1,
+    Miri = 2,
+};
+
 struct Birthday {
     uint8_t day;
     uint8_t month;
+    BirthdayPerson person = BirthdayPerson::None;
 };
 
 constexpr uint8_t HARDWARE_PIN_DISABLED = UINT8_MAX;

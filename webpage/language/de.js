@@ -52,7 +52,14 @@ let TRANSLATION_DE_DE = {
 		"birthdays": {
 			"h1": "Geburtstage",
 			"help": "An Geburtstagen erscheint alle 5 Minuten eine Feuerwerk-Animation.\n" +
-						"Bei kompatiblen Uhrentypen werden während der Animation die Wörter „Happy Birthday“ statt der Uhrzeit angezeigt. Datumsformat MM-DD\n",
+						"Bei kompatiblen Uhrentypen werden während der Animation die Wörter „Happy Birthday“ statt der Uhrzeit angezeigt.\n" +
+						"Beim schwäbischen Layout mit Beni & Miri blinkt stattdessen der Name der Geburtstagsperson, und kurz vor der Feuerwerk-Animation läuft „HAPPY BIRTHDAY“ als Lauftext über die Anzeige.\n" +
+						"Datumsformat MM-DD\n",
+			"person": {
+				"none": "–",
+				"beni": "Beni",
+				"miri": "Miri"
+			},
 			"dates": {
 				"save": "Speichern",
 				"date0": {

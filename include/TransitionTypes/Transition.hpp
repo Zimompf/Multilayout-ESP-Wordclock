@@ -102,6 +102,21 @@ bool isBirthday(struct tm &tm) {
 }
 
 //------------------------------------------------------------------------------
+// Which person (if any) has a birthday on the given date. If several
+// birthdays are configured for the same date, the first match wins.
+
+BirthdayPerson getBirthdayPerson(struct tm &tm) {
+    for (uint8_t i = 0; i < MAX_BIRTHDAY_COUNT; i++) {
+        if ((G.birthday[i].month == tm.tm_mon + 1) &&
+            (G.birthday[i].day == tm.tm_mday)) {
+            return G.birthday[i].person;
+        }
+    }
+    return BirthdayPerson::None;
+}
+
+
+//------------------------------------------------------------------------------
 
 bool isNewYear(struct tm &tm) {
     return (tm.tm_mon == 11) && (tm.tm_mday == 31) && (tm.tm_hour == 23) &&
@@ -138,6 +153,7 @@ bool Transition::isSpecialEvent(Transition_t &type, struct tm &tm,
             } else if (isBirthday(tm) && (tm.tm_min % 5 == 2)) {
                 // Make animation 2 minutes after each clock change
                 type = BIRTHDAY;
+                currentBirthdayPerson = getBirthdayPerson(tm);
             }
         } else {
             // State machine for animation sequences
@@ -152,6 +168,7 @@ bool Transition::isSpecialEvent(Transition_t &type, struct tm &tm,
                 }
             } else if (type == BIRTHDAY) {
                 type = getTransitionType(true);
+                currentBirthdayPerson = BirthdayPerson::None;
                 // after one minute go back to standard transition
             }
         }
@@ -798,11 +815,33 @@ uint16_t Transition::transitionFire() {
             analyzeColors(work, STRIPE, foreground, background);
 
             copyMatrix(act, work);
+        } else if (transitionType == BIRTHDAY &&
+                   usedClockType->hasSpecialWordsBeniMiri() &&
+                   currentBirthdayPerson != BirthdayPerson::None) {
+            /*
+            Clock types without built-in "Happy Birthday" letters (e.g. the
+            Swabian layout with Beni & Miri) blink the birthday person's name
+            in their own color instead, during the fireworks animation.
+            */
+            fillMatrix(work, background);
+            HsbColor hsbColor = (currentBirthdayPerson == BirthdayPerson::Beni)
+                                    ? G.beniColor
+                                    : G.miriColor;
+
+            led.clear();
+            usedClockType->show(currentBirthdayPerson == BirthdayPerson::Beni
+                                    ? FrontWord::beni
+                                    : FrontWord::miri);
+            led.setbyFrontMatrix(hsbColor);
+            analyzeColors(work, STRIPE, foreground, background);
+
+            copyMatrix(act, work);
         } else {
             // use current colors to be blended to act
             copyMatrix(old, work);
             copyMatrixFlags(work, act);
         }
+
         phase++;
     }
 

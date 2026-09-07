@@ -694,6 +694,44 @@ void ClockWork::initBootShowIp(const char *buf) {
 }
 
 //------------------------------------------------------------------------------
+// Birthday Functions
+//------------------------------------------------------------------------------
+// Plays a "HAPPY BIRTHDAY" scrolling text once. Used for clock types without
+// built-in "Happy Birthday" letters (e.g. the Swabian layout with Beni &
+// Miri), triggered a minute before the fireworks animation (see
+// Transition::isSpecialEvent()). Blocks briefly, like initBootShowIp().
+
+void ClockWork::showBirthdayScrollText(BirthdayPerson person) {
+    if (G.prog != COMMAND_IDLE && G.prog != COMMAND_MODE_WORD_CLOCK) {
+        // Don't interrupt a manually selected mode (e.g. scrolling text set
+        // by the user, symbols, digital clock, ...)
+        return;
+    }
+
+    char buf[40];
+    if (person == BirthdayPerson::Beni) {
+        snprintf(buf, sizeof(buf), "HAPPY BIRTHDAY BENI ");
+    } else if (person == BirthdayPerson::Miri) {
+        snprintf(buf, sizeof(buf), "HAPPY BIRTHDAY MIRI ");
+    } else {
+        snprintf(buf, sizeof(buf), "HAPPY BIRTHDAY ");
+    }
+
+    uint8_t width = pgm_read_byte(&(fontWidth[normalSizeASCII]));
+    uint16_t charsToFlush =
+        (usedClockType->colsWordMatrix() / (width + 1)) + 1;
+    uint16_t totalSteps = (strlen(buf) + charsToFlush) * (width + 1);
+
+    for (uint16_t i = 0; i < totalSteps; i++) {
+        scrollingText(buf);
+        delay(60);
+    }
+
+    led.clear();
+    led.show();
+}
+
+//------------------------------------------------------------------------------
 
 void ClockWork::initBootLedBlink() {
     for (uint8_t row = 0; row < usedClockType->rowsWordMatrix(); row++) {
@@ -1640,6 +1678,8 @@ void ClockWork::loop(struct tm &tm) {
         config["command"] = "birthdays";
         config["hasSpecialWordHappyBirthday"] =
             usedClockType->hasSpecialWordHappyBirthday();
+        config["hasSpecialWordsBeniMiri"] =
+            usedClockType->hasSpecialWordsBeniMiri();
         for (uint8_t i = 0; i < MAX_BIRTHDAY_COUNT; i++) {
             char dateString[10];
             char string2Send[16];
@@ -1647,6 +1687,12 @@ void ClockWork::loop(struct tm &tm) {
             snprintf(dateString, sizeof(dateString), "%02u-%02u",
                      G.birthday[i].month, G.birthday[i].day);
             config[string2Send] = dateString;
+
+            char personString2Send[18];
+            snprintf(personString2Send, sizeof(personString2Send),
+                     "birthdayPerson%d", i);
+            config[personString2Send] =
+                static_cast<uint8_t>(G.birthday[i].person);
         }
 
         sendJsonToClient(G.client_nr, config);

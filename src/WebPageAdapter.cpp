@@ -382,9 +382,13 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t *payload,
 
         case COMMAND_SET_BIRTHDAYS: {
 
+            // Each birthday slot is encoded as 6 characters: "MM-DDP"
+            // (P = person: 0=none, 1=Beni, 2=Miri).
             for (uint8_t i = 0; i < MAX_BIRTHDAY_COUNT; i++) {
-                G.birthday[i].month = split(payload, 3 + i * 5, 2);
-                G.birthday[i].day = split(payload, 6 + i * 5, 2);
+                G.birthday[i].month = split(payload, 3 + i * 6, 2);
+                G.birthday[i].day = split(payload, 6 + i * 6, 2);
+                G.birthday[i].person =
+                    static_cast<BirthdayPerson>(split(payload, 8 + i * 6, 1));
             }
             break;
         }

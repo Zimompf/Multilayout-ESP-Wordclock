@@ -113,6 +113,15 @@ public:
     void initBootShowIp(const char *buf);
 
     //------------------------------------------------------------------------------
+    // Birthday Functions
+    //------------------------------------------------------------------------------
+    // Plays a "HAPPY BIRTHDAY" scrolling text once, for clock types without
+    // built-in "Happy Birthday" letters (see
+    // ClockType::hasSpecialWordHappyBirthday()). Blocks for the duration of
+    // the animation, similar to initBootShowIp().
+    void showBirthdayScrollText(BirthdayPerson person);
+
+    //------------------------------------------------------------------------------
     // Loop Functions
     //------------------------------------------------------------------------------
     void loop(struct tm &tm);

@@ -353,10 +353,14 @@ function initWebsocket() {
 			}
 			case "birthdays":
 				hasSpecialWordHappyBirthday = data.hasSpecialWordHappyBirthday;
+				hasSpecialWordsBeniMiri = data.hasSpecialWordsBeniMiri;
 				for (let i = 0; i < 5; i++) {
 					const el = document.getElementById(`birthdays-date${i}`);
 					if (el) el.value = data[`birthdayDate${i}`];
+					const personEl = document.getElementById(`birthdays-person${i}`);
+					if (personEl) personEl.value = (data[`birthdayPerson${i}`] !== undefined) ? data[`birthdayPerson${i}`] : 0;
 				}
+				updateBirthdaysVisibility();
 				break;
 
 			case "config": {
@@ -608,6 +612,12 @@ function setModeSpecificControls(selected) {
 	document.querySelectorAll(".symbol").forEach(el => { el.style.display = selected.symbol ? "block" : "none"; });
 }
 
+function updateBirthdaysVisibility() {
+	document.querySelectorAll(".birthdays-person").forEach(el => {
+		el.style.display = (hasSpecialWordsBeniMiri === true) ? "inline-block" : "none";
+	});
+}
+
 function setElementsForFunctionsMenu() {
 	const modeWordclock = document.getElementById("mode-wordclock");
 	const isWordclockChecked = modeWordclock && modeWordclock.checked;
@@ -620,8 +630,9 @@ function setElementsForFunctionsMenu() {
 
 	const functionsBirthdays = document.getElementById("functions-birthdays");
 	if (functionsBirthdays) {
-		functionsBirthdays.style.display = (hasSpecialWordHappyBirthday === true && isWordclockChecked) ? "block" : "none";
+		functionsBirthdays.style.display = ((hasSpecialWordHappyBirthday === true || hasSpecialWordsBeniMiri === true) && isWordclockChecked) ? "block" : "none";
 	}
+	updateBirthdaysVisibility();
 
 	const functionsBeniMiri = document.getElementById("functions-beni-miri");
 	if (functionsBeniMiri) {
@@ -1195,6 +1206,8 @@ document.addEventListener("DOMContentLoaded", function() {
 			let payload = "";
 			for (let i = 0; i < 5; i++) {
 				payload += getPaddedString(document.getElementById(`birthdays-date${i}`).value, 5);
+				const personEl = document.getElementById(`birthdays-person${i}`);
+				payload += personEl ? personEl.value : "0";
 			}
 			sendCmd(CMD.SET_BIRTHDAYS, payload);
 		});

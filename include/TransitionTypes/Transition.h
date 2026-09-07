@@ -144,6 +144,11 @@ protected:
     uint8_t lastTransitionDuration;
     uint8_t lastTransitionColorize;
 
+    // Person whose birthday triggered the current BIRTHDAY special event (see
+    // getBirthdayPerson()). Used by transitionFire() to blink the matching
+    // "Beni"/"Miri" name instead of (or in addition to) the fireworks.
+    BirthdayPerson currentBirthdayPerson = BirthdayPerson::None;
+
     uint8_t maxRows = 0, maxCols = 0;
     uint16_t sizeofColumn = 0;
     RgbfColor **old = nullptr;

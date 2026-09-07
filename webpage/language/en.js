@@ -52,7 +52,14 @@ let TRANSLATION_EN_US = {
 		"birthdays": {
 			"h1": "Birthdays",
 			"help": "On birthdays, a fireworks animation appears every 5 minutes.\n" +
-				"Compatible clock types will display the words “Happy Birthday” instead of the time during the animation. Date format MM-DD\n",
+				"Compatible clock types will display the words “Happy Birthday” instead of the time during the animation.\n" +
+				"On the Swabian layout with Beni & Miri, the birthday person's name blinks instead, and a “HAPPY BIRTHDAY” scrolling text is shown shortly before the fireworks.\n" +
+				"Date format MM-DD\n",
+			"person": {
+				"none": "–",
+				"beni": "Beni",
+				"miri": "Miri"
+			},
 			"dates": {
 				"save": "Save",
 				"date0": {

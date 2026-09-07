@@ -740,6 +740,26 @@ void loop() {
     }
 
     //------------------------------------------------
+    // Birthday scrolling text
+    //------------------------------------------------
+    // For clock types without built-in "Happy Birthday" letters (e.g. the
+    // Swabian layout with Beni & Miri), play a "HAPPY BIRTHDAY" scrolling
+    // text once a minute before the fireworks animation (see
+    // Transition::isSpecialEvent(), which triggers at tm_min % 5 == 2).
+    static uint8_t lastBirthdayScrollMinute = 255;
+    if (utc > 100000000 &&
+        (G.prog == COMMAND_IDLE || G.prog == COMMAND_MODE_WORD_CLOCK) &&
+        !usedClockType->hasSpecialWordHappyBirthday() &&
+        usedClockType->hasSpecialWordsBeniMiri()) {
+        BirthdayPerson birthdayPerson = getBirthdayPerson(tm);
+        if (birthdayPerson != BirthdayPerson::None &&
+            (tm.tm_min % 5 == 1) && lastBirthdayScrollMinute != tm.tm_min) {
+            lastBirthdayScrollMinute = tm.tm_min;
+            clockWork.showBirthdayScrollText(birthdayPerson);
+        }
+    }
+
+    //------------------------------------------------
     // Transition
     //------------------------------------------------
     transition->loop(tm); // must be called periodically
