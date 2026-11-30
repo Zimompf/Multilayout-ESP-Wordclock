@@ -464,6 +464,7 @@ void setup() {
         for (uint8_t i = 0; i < MAX_BIRTHDAY_COUNT; i++) {
             G.birthday[i].day = 0;
             G.birthday[i].month = 0;
+            G.birthday[i].person = BirthdayPerson::None;
         }
         setDefaultHardwarePins();
         i2cBus::setDefaultPins(G.i2cSdaPin, G.i2cSclPin);

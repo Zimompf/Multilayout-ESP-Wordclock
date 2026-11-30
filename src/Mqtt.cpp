@@ -944,6 +944,7 @@ void Mqtt::sendState() {
                                         const HsbColor &color) {
             StaticJsonDocument<200> doc;
             doc["state"] = enabled ? "ON" : "OFF";
+            doc["color_mode"] = "rgb";
             RgbColor rgb(color);
             JsonObject c = doc.createNestedObject("color");
             c["r"] = rgb.R;

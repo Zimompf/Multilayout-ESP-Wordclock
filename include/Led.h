@@ -20,11 +20,12 @@ private:
     void toggleDigitalClockSecond(const fontSize &usedFontSize,
                                   const uint8_t &offsetRow1,
                                   const uint8_t &offsetMin0);
-    void setSpecialWord(FrontWord word, bool enabled, HsbColor color);
 
 public:
     Led(/* args */) = default;
     ~Led() = default;
+
+    void setSpecialWord(FrontWord word, bool enabled, HsbColor color);
 
     //------------------------------------------------------------------------------
     // Helper Functions

@@ -829,10 +829,10 @@ uint16_t Transition::transitionFire() {
                                     : G.miriColor;
 
             led.clear();
-            usedClockType->show(currentBirthdayPerson == BirthdayPerson::Beni
-                                    ? FrontWord::beni
-                                    : FrontWord::miri);
-            led.setbyFrontMatrix(hsbColor);
+            led.setSpecialWord(currentBirthdayPerson == BirthdayPerson::Beni
+                                   ? FrontWord::beni
+                                   : FrontWord::miri,
+                               true, hsbColor);
             analyzeColors(work, STRIPE, foreground, background);
 
             copyMatrix(act, work);

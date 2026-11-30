@@ -729,6 +729,8 @@ void ClockWork::showBirthdayScrollText(BirthdayPerson person) {
 
     led.clear();
     led.show();
+    // Force a redraw, otherwise the clock face stays dark until the words change
+    layoutChanged = true;
 }
 
 //------------------------------------------------------------------------------
@@ -1595,7 +1597,7 @@ void ClockWork::loop(struct tm &tm) {
     }
 
     case COMMAND_REQUEST_CONFIG_VALUES: {
-        DynamicJsonDocument config(1280);
+        DynamicJsonDocument config(1536);
         config["command"] = "config";
         config["ssid"] = network.getSSID();
         config["timeserver"] = G.timeserver;
@@ -1674,7 +1676,7 @@ void ClockWork::loop(struct tm &tm) {
     }
 
     case COMMAND_REQUEST_BIRTHDAYS: {
-        DynamicJsonDocument config(256);
+        DynamicJsonDocument config(512);
         config["command"] = "birthdays";
         config["hasSpecialWordHappyBirthday"] =
             usedClockType->hasSpecialWordHappyBirthday();

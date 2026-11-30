@@ -384,11 +384,18 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t *payload,
 
             // Each birthday slot is encoded as 6 characters: "MM-DDP"
             // (P = person: 0=none, 1=Beni, 2=Miri).
+            if (length < 3 + MAX_BIRTHDAY_COUNT * 6) {
+                Serial.println("Birthday command ignored, payload incomplete");
+                break;
+            }
             for (uint8_t i = 0; i < MAX_BIRTHDAY_COUNT; i++) {
                 G.birthday[i].month = split(payload, 3 + i * 6, 2);
                 G.birthday[i].day = split(payload, 6 + i * 6, 2);
+                uint32_t person = split(payload, 8 + i * 6, 1);
                 G.birthday[i].person =
-                    static_cast<BirthdayPerson>(split(payload, 8 + i * 6, 1));
+                    (person <= static_cast<uint8_t>(BirthdayPerson::Miri))
+                        ? static_cast<BirthdayPerson>(person)
+                        : BirthdayPerson::None;
             }
             break;
         }
